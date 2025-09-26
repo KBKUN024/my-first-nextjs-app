@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 
+/**
+ * Geist 是由 Vercel 推出的无衬线字体（Geist Sans）和等宽字体（Geist Mono），常用于现代 Web 项目，
+ * 具有简洁、易读的特点。你这里通过 next/font/google 从 Google Fonts 加载 Geist 字体
+ */
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -9,6 +13,12 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const getPoppins = Poppins({
+  variable: "--font-geist-poppins",
+  weight: "500",
   subsets: ["latin"],
 });
 
@@ -25,7 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${getPoppins.variable} antialiased`}
       >
         {children}
       </body>
